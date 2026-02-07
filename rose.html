@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Proposal ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ff6a88, #ff99ac);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.18);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .buttons {
+    margin-top: 25px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff3366;
+    color: white;
+  }
+
+  #no {
+    background: white;
+    color: #ff3366;
+    position: absolute;
+  }
+
+  .fall {
+    position: absolute;
+    top: -50px;
+    font-size: 28px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Happy Rose Day 🌹</h1>
+  <p>
+    With every rose & every heartbeat,<br>
+    my love for you grows 💖<br><br>
+    Will you be mine?
+  </p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 🙈</button>
+  </div>
+</div>
+
+<script>
+  // Falling Hearts & Roses
+  function createFall() {
+    const item = document.createElement("div");
+    item.classList.add("fall");
+    item.innerHTML = Math.random() > 0.5 ? "🌹" : "💖";
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (3 + Math.random() * 5) + "s";
+    item.style.opacity = Math.random();
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8000);
+  }
+  setInterval(createFall, 250);
+
+  // No button movement
+  function moveNo() {
+    const no = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+  }
+
+  // Yes button action
+  function yesClicked() {
+    document.getElementById("card").innerHTML = `
+      <h1>I knew it! 💖🌹</h1>
+      <p>
+        just like a rose without its fragrance.,i am incomplete without you 💕<br>
+        Happy Rose Day, my love!
+      </p>
+    `;
+  }
+</script>
+
+</body>
+</html>
